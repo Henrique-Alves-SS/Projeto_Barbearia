@@ -13,15 +13,15 @@ class BarberClient extends Model
     protected $table = 'clientes';
 
     protected $fillable = [
-        'name',
-        'phone',
+        'nome',
+        'telefone',
         'email',
-        'birth_date',
-        'notes',
+        'data_nascimento',
+        'observacoes',
     ];
 
     protected $casts = [
-        'birth_date' => 'date',
+        'data_nascimento' => 'date',
     ];
 
     public function appointments(): HasMany

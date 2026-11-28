@@ -59,7 +59,7 @@ return new class extends Migration
             $table->foreignId('funcionario_id')->constrained('funcionarios')->cascadeOnDelete();
             $table->foreignId('servico_id')->constrained('servicos')->cascadeOnDelete();
             $table->dateTime('data_agendamento');
-            $table->enum('status', ['pendente', 'confirmado', 'concluido', 'cancelado'])->default('pendente');
+            $table->string('status')->default('agendado');
             $table->decimal('valor_total', 10, 2)->default(0);
             $table->text('observacoes')->nullable();
             $table->timestamps();

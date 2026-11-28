@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid } from 'lucide-react';
+import { BookOpen, CalendarDays, FolderGit2, LayoutGrid, Scissors, Users, UserRound, DatabaseBackup } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -22,9 +22,34 @@ const mainNavItems: NavItem[] = [
         href: dashboard(),
         icon: LayoutGrid,
     },
+    {
+        title: 'Clientes',
+        href: '/clientes',
+        icon: Users,
+    },
+    {
+        title: 'Barbeiros',
+        href: '/barbeiros',
+        icon: UserRound,
+    },
+    {
+        title: 'Serviços',
+        href: '/servicos',
+        icon: Scissors,
+    },
+    {
+        title: 'Agendamentos',
+        href: '/agendamentos',
+        icon: CalendarDays,
+    },
 ];
 
 const footerNavItems: NavItem[] = [
+    {
+        title: 'Backup dos dados',
+        href: '/backup',
+        icon: DatabaseBackup,
+    },
     {
         title: 'Repository',
         href: 'https://github.com/laravel/react-starter-kit',

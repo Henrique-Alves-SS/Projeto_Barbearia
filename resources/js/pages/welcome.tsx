@@ -1,24 +1,6 @@
 ﻿import { Head, Link, usePage } from '@inertiajs/react';
-import { ArrowRight, Scissors } from 'lucide-react';
+import { Scissors } from 'lucide-react';
 import { dashboard, login, register } from '@/routes';
-
-const services = [
-    {
-        number: '01',
-        name: 'Corte masculino',
-        description: 'Do classico ao atual, com atencao aos detalhes.',
-    },
-    {
-        number: '02',
-        name: 'Barba',
-        description: 'Acabamento preciso para manter seu estilo em dia.',
-    },
-    {
-        number: '03',
-        name: 'Cabelo e barba',
-        description: 'Um cuidado completo, no mesmo lugar.',
-    },
-];
 
 export default function Welcome() {
     const { auth } = usePage().props;
@@ -36,7 +18,6 @@ export default function Welcome() {
                             <span className="text-sm font-semibold tracking-[0.12em]">BARBEARIA</span>
                         </a>
                         <nav className="flex items-center gap-3 text-sm sm:gap-6">
-                            <a href="#servicos" className="hidden text-white/70 transition hover:text-white sm:inline">Servicos</a>
                             {auth.user ? (
                                 <Link href={dashboard()} className="rounded-sm border border-white/20 px-4 py-2 transition hover:border-[#4b9fe1] hover:text-[#75baff]">
                                     Painel
@@ -65,9 +46,9 @@ export default function Welcome() {
                                 Seu espaco para cuidar do visual com calma, atencao e um servico bem feito.
                             </p>
                             <div className="mt-8 flex flex-wrap items-center gap-5">
-                                <a href="#servicos" className="inline-flex items-center gap-2 rounded-sm bg-[#1769aa] px-5 py-3 text-sm font-medium transition hover:bg-[#217fc9]">
-                                    Conheca os servicos <ArrowRight size={16} />
-                                </a>
+                                <Link href={login()} className="inline-flex items-center rounded-sm bg-[#1769aa] px-5 py-3 text-sm font-medium transition hover:bg-[#217fc9]">
+                                    Acessar sistema
+                                </Link>
                                 <span className="text-sm text-white/50">Cuidado em cada detalhe</span>
                             </div>
                         </div>
@@ -86,26 +67,6 @@ export default function Welcome() {
                         </div>
                     </section>
 
-                    <section id="servicos" className="border-t border-white/10 bg-[#101419]">
-                        <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 md:py-16">
-                            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-                                <div>
-                                    <p className="mb-2 text-xs font-semibold tracking-[0.18em] text-[#75baff] uppercase">O que fazemos</p>
-                                    <h2 className="text-2xl font-semibold sm:text-3xl">Servicos</h2>
-                                </div>
-                                <p className="max-w-sm text-sm leading-6 text-white/55">Cuidado simples e bem feito, com atencao ao que combina com voce.</p>
-                            </div>
-                            <div className="grid border-t border-white/10 sm:grid-cols-3">
-                                {services.map((service) => (
-                                    <article key={service.number} className="border-b border-white/10 py-6 sm:border-r sm:px-6 sm:first:pl-0 sm:last:border-r-0">
-                                        <p className="mb-5 text-xs tracking-wider text-[#5aa8ec]">{service.number}</p>
-                                        <h3 className="text-lg font-medium">{service.name}</h3>
-                                        <p className="mt-2 text-sm leading-6 text-white/55">{service.description}</p>
-                                    </article>
-                                ))}
-                            </div>
-                        </div>
-                    </section>
                 </main>
 
                 <footer className="border-t border-white/10">

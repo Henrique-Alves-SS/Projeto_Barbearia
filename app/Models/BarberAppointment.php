@@ -13,32 +13,32 @@ class BarberAppointment extends Model
     protected $table = 'agendamentos';
 
     protected $fillable = [
-        'client_id',
-        'employee_id',
-        'service_id',
-        'scheduled_at',
+        'cliente_id',
+        'funcionario_id',
+        'servico_id',
+        'data_agendamento',
         'status',
-        'total_price',
-        'notes',
+        'valor_total',
+        'observacoes',
     ];
 
     protected $casts = [
-        'scheduled_at' => 'datetime',
-        'total_price' => 'decimal:2',
+        'data_agendamento' => 'datetime',
+        'valor_total' => 'decimal:2',
     ];
 
     public function client(): BelongsTo
     {
-        return $this->belongsTo(BarberClient::class, 'client_id');
+        return $this->belongsTo(BarberClient::class, 'cliente_id');
     }
 
     public function employee(): BelongsTo
     {
-        return $this->belongsTo(BarberEmployee::class, 'employee_id');
+        return $this->belongsTo(BarberEmployee::class, 'funcionario_id');
     }
 
     public function service(): BelongsTo
     {
-        return $this->belongsTo(BarberService::class, 'service_id');
+        return $this->belongsTo(BarberService::class, 'servico_id');
     }
 }

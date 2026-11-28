@@ -13,15 +13,16 @@ class BarberEmployee extends Model
     protected $table = 'funcionarios';
 
     protected $fillable = [
-        'name',
-        'role',
-        'phone',
+        'nome',
+        'cargo',
+        'telefone',
         'email',
-        'is_active',
+        'especialidade',
+        'ativo',
     ];
 
     protected $casts = [
-        'is_active' => 'boolean',
+        'ativo' => 'boolean',
     ];
 
     public function appointments(): HasMany

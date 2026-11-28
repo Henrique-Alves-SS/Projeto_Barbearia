@@ -13,16 +13,16 @@ class BarberService extends Model
     protected $table = 'servicos';
 
     protected $fillable = [
-        'name',
-        'description',
-        'price',
-        'duration_minutes',
-        'is_active',
+        'nome',
+        'descricao',
+        'preco',
+        'duracao_minutos',
+        'ativo',
     ];
 
     protected $casts = [
-        'price' => 'decimal:2',
-        'is_active' => 'boolean',
+        'preco' => 'decimal:2',
+        'ativo' => 'boolean',
     ];
 
     public function appointments(): HasMany
